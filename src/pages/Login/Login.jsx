@@ -2,7 +2,17 @@ import { useState } from "react";
 import { loginUser } from "../../services/auth.api";
 import { saveToken } from "../../utils/auth";
 import { Link } from "react-router-dom";
-import { Mail, Lock, Eye, EyeOff, LogIn, Sparkles, ShieldCheck, UserCheck } from "lucide-react";
+import {
+    FaEnvelope,
+    FaLock,
+    FaEye,
+    FaEyeSlash,
+    FaSignInAlt,
+    FaShieldAlt,
+    FaUserGraduate,
+    FaExclamationCircle,
+    FaBolt,
+} from "react-icons/fa";
 
 const DEMO_USERS = {
     admin: { email: "admin@coursemaster.com", password: "admin123" },
@@ -62,183 +72,152 @@ export default function Login() {
     };
 
     return (
-        <div className="max-w-lg mx-auto px-4 py-10">
-            <div className="card bg-base-100/90 backdrop-blur border border-base-300 shadow-2xl relative overflow-hidden">
-                {/* Decorative background glow */}
-                <div className="absolute -top-24 -right-24 w-48 h-48 bg-primary/20 rounded-full blur-3xl pointer-events-none"></div>
-                <div className="absolute -bottom-24 -left-24 w-48 h-48 bg-secondary/20 rounded-full blur-3xl pointer-events-none"></div>
+        <main className="min-h-[80vh] flex items-center justify-center px-3 sm:px-4 py-10">
+            <div className="relative w-full max-w-md overflow-hidden rounded-xl bg-base-100 border border-base-300/80 shadow-2xl">
+                {/* Colorful top accent bar */}
+                <div className="h-[4px] w-full bg-gradient-to-r from-primary via-secondary to-accent" />
 
-                <div className="card-body p-6 sm:p-10 relative z-10">
-                    <div className="text-center mb-6">
-                        <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-primary/10 text-primary text-xs font-semibold mb-3">
-                            <Sparkles className="w-3.5 h-3.5" /> Welcome Back
+                {/* Subtle decorative glow */}
+                <div className="absolute -top-20 -right-20 w-56 h-56 rounded-full bg-primary/10 blur-3xl pointer-events-none" />
+                <div className="absolute -bottom-20 -left-20 w-56 h-56 rounded-full bg-accent/10 blur-3xl pointer-events-none" />
+
+                <div className="relative z-10 p-6 sm:p-8">
+                    {/* Header */}
+                    <div className="text-center mb-6 space-y-2">
+                        <div className="inline-flex items-center justify-center w-12 h-12 rounded-xl bg-gradient-to-br from-primary/20 via-secondary/20 to-accent/20 text-primary border border-primary/25 shadow-sm mb-1">
+                            <FaSignInAlt className="text-xl" />
                         </div>
-                        <h1 className="text-3xl sm:text-4xl font-black tracking-tight">
-                            <span className="gradient-text">Sign In to CourseMaster</span>
+                        <h1 className="text-3xl font-black tracking-tight">
+                            <span className="bg-gradient-to-r from-primary via-secondary to-accent bg-clip-text text-transparent">
+                                Welcome Back
+                            </span>
                         </h1>
-                        <p className="text-sm text-base-content/70 mt-2">
-                            Enter your credentials to access your courses & dashboard
+                        <p className="text-sm text-base-content/70">
+                            Sign in to access your Course MasterBD dashboard
                         </p>
                     </div>
 
+                    {/* Error Alert */}
                     {error && (
-                        <div className="alert alert-error shadow-md text-sm p-3 mb-4 rounded-xl flex items-center gap-2">
+                        <div className="alert alert-error rounded-xl py-3 text-sm shadow-md mb-4 flex items-center gap-2">
+                            <FaExclamationCircle className="shrink-0" />
                             <span>{error}</span>
                         </div>
                     )}
 
                     {/* Quick Demo Login */}
-                    <div className="mb-6 p-4 rounded-2xl bg-base-200/80 border border-base-300 space-y-3">
-                        <div className="flex justify-between items-center">
+                    <div className="mb-5 p-3.5 rounded-xl bg-base-200/50 border border-base-300/80 space-y-2.5">
+                        <div className="flex items-center justify-between">
                             <p className="text-xs font-bold text-base-content/80 flex items-center gap-1.5">
-                                <Sparkles className="w-3.5 h-3.5 text-primary" /> Quick Demo Login:
+                                <FaBolt className="text-primary" /> Quick Demo Login
                             </p>
-                            <span className="badge badge-xs badge-outline text-[10px]">Testing Helper</span>
+                            <span className="badge badge-xs badge-outline text-[10px]">
+                                Testing
+                            </span>
                         </div>
                         <div className="grid grid-cols-2 gap-2">
                             <button
                                 type="button"
                                 disabled={loading}
                                 onClick={() => handleQuickLogin(DEMO_USERS.admin)}
-                                className="btn btn-xs btn-primary gap-1 font-semibold"
+                                className="btn btn-sm rounded-xl bg-primary/15 hover:bg-primary text-primary hover:text-white border border-primary/30 gap-1.5 font-semibold"
                             >
-                                <ShieldCheck className="w-3 h-3" /> Admin Login
+                                <FaShieldAlt className="text-xs" /> Admin
                             </button>
                             <button
                                 type="button"
                                 disabled={loading}
                                 onClick={() => handleQuickLogin(DEMO_USERS.student)}
-                                className="btn btn-xs btn-secondary gap-1 font-semibold"
+                                className="btn btn-sm rounded-xl bg-secondary/15 hover:bg-secondary text-secondary hover:text-white border border-secondary/30 gap-1.5 font-semibold"
                             >
-                                <UserCheck className="w-3 h-3" /> Student Login
+                                <FaUserGraduate className="text-xs" /> Student
                             </button>
                         </div>
-
-                        {/* Dev shortcut: shudhu development e dekhabe, production e na */}
-                        {/* {import.meta.env.DEV && (
-                            <div className="pt-2 border-t border-base-300/80">
-                                <p className="text-[11px] font-semibold text-base-content/70 mb-1.5">
-                                    🔓 Direct Login & Inspect Routes (Dev Bypass):
-                                </p>
-                                <div className="grid grid-cols-2 gap-2">
-                                    <button
-                                        type="button"
-                                        disabled={loading}
-                                        onClick={() => handleQuickLogin(DEMO_USERS.student)}
-                                        className="btn btn-xs btn-primary font-bold text-xs"
-                                    >
-                                        🎓 Student Portal
-                                    </button>
-                                    <button
-                                        type="button"
-                                        disabled={loading}
-                                        onClick={() => handleQuickLogin(DEMO_USERS.admin)}
-                                        className="btn btn-xs btn-secondary font-bold text-xs"
-                                    >
-                                        👑 Admin Portal
-                                    </button>
-                                </div>
-                            </div>
-                        )} */}
-                        <div className="pt-2 border-t border-base-300/80">
-        <p className="text-[11px] font-semibold text-base-content/70 mb-1.5">
-            🔓 Direct Login & Inspect Routes (Dev Bypass):
-        </p>
-        <div className="grid grid-cols-2 gap-2">
-            <button
-                type="button"
-                disabled={loading}
-                onClick={() => handleQuickLogin(DEMO_USERS.student)}
-                className="btn btn-xs btn-primary font-bold text-xs"
-            >
-                🎓 Student Portal
-            </button>
-            <button
-                type="button"
-                disabled={loading}
-                onClick={() => handleQuickLogin(DEMO_USERS.admin)}
-                className="btn btn-xs btn-secondary font-bold text-xs"
-            >
-                👑 Admin Portal
-            </button>
-        </div>
-    </div>
                     </div>
 
+                    {/* Login Form */}
                     <form onSubmit={handleSubmit} className="space-y-4">
+                        {/* Email */}
                         <div className="form-control">
-                            <label className="label">
-                                <span className="label-text font-semibold flex items-center gap-1.5">
-                                    <Mail className="w-4 h-4 text-primary" /> Email Address
+                            <label className="label pb-1.5">
+                                <span className="label-text font-semibold text-sm">
+                                    Email Address
                                 </span>
                             </label>
                             <div className="relative">
+                                <FaEnvelope className="absolute left-3.5 top-1/2 -translate-y-1/2 text-base-content/45 text-sm pointer-events-none" />
                                 <input
                                     name="email"
                                     type="email"
                                     value={form.email}
                                     onChange={handleChange}
-                                    placeholder="admin@coursemaster.com"
-                                    className="input input-bordered w-full focus:input-primary pl-4 pr-4"
+                                    placeholder="you@example.com"
+                                    className="input input-bordered w-full pl-10 rounded-xl bg-base-200/40 focus:bg-base-100 focus:input-primary transition-colors"
                                     required
                                 />
                             </div>
                         </div>
 
+                        {/* Password */}
                         <div className="form-control">
-                            <label className="label">
-                                <span className="label-text font-semibold flex items-center gap-1.5">
-                                    <Lock className="w-4 h-4 text-primary" /> Password
+                            <label className="label pb-1.5">
+                                <span className="label-text font-semibold text-sm">
+                                    Password
                                 </span>
                             </label>
-                            <div className="relative flex items-center">
+                            <div className="relative">
+                                <FaLock className="absolute left-3.5 top-1/2 -translate-y-1/2 text-base-content/45 text-sm pointer-events-none" />
                                 <input
                                     name="password"
                                     type={showPassword ? "text" : "password"}
                                     value={form.password}
                                     onChange={handleChange}
                                     placeholder="••••••••"
-                                    className="input input-bordered w-full focus:input-primary pl-4 pr-10"
+                                    className="input input-bordered w-full pl-10 pr-10 rounded-xl bg-base-200/40 focus:bg-base-100 focus:input-primary transition-colors"
                                     required
                                 />
                                 <button
                                     type="button"
                                     onClick={() => setShowPassword(!showPassword)}
-                                    className="absolute right-3 text-base-content/50 hover:text-base-content"
+                                    aria-label={showPassword ? "Hide password" : "Show password"}
+                                    className="absolute right-3.5 top-1/2 -translate-y-1/2 text-base-content/50 hover:text-primary transition-colors"
                                 >
-                                    {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
+                                    {showPassword ? <FaEyeSlash /> : <FaEye />}
                                 </button>
                             </div>
                         </div>
 
+                        {/* Submit */}
                         <button
                             disabled={loading}
                             type="submit"
-                            className="btn btn-primary w-full btn-lg shadow-lg hover:shadow-xl mt-6 gap-2 font-bold"
+                            className="btn w-full rounded-xl border-0 text-white bg-gradient-to-r from-primary via-secondary to-accent hover:opacity-95 shadow-lg shadow-primary/25 font-bold gap-2 mt-2"
                         >
                             {loading ? (
                                 <>
-                                    <span className="loading loading-spinner loading-md"></span>
+                                    <span className="loading loading-spinner loading-sm"></span>
                                     Signing in...
                                 </>
                             ) : (
                                 <>
-                                    <LogIn className="w-5 h-5" /> Sign In
+                                    <FaSignInAlt /> Sign In
                                 </>
                             )}
                         </button>
                     </form>
 
-                    <div className="text-center mt-6 pt-4 border-t border-base-300">
-                        <p className="text-sm text-base-content/70">
-                            Don't have an account?{" "}
-                            <Link className="link link-primary font-bold ml-1" to="/register">
-                                Create an account
-                            </Link>
-                        </p>
-                    </div>
+                    {/* Footer Link */}
+                    <p className="text-sm mt-6 text-center text-base-content/70">
+                        Don&apos;t have an account?{" "}
+                        <Link
+                            className="text-primary hover:underline font-bold"
+                            to="/register"
+                        >
+                            Create an account
+                        </Link>
+                    </p>
                 </div>
             </div>
-        </div>
+        </main>
     );
 }

@@ -1,87 +1,113 @@
+import React from "react";
 import { Link } from "react-router-dom";
-import { useSelector } from "react-redux";
-import { BookOpen, Users, Award, Sparkles, ArrowRight, CheckCircle2 } from "lucide-react";
 
-export default function HeroSection() {
-    const { isAuthenticated } = useSelector((state) => state.auth);
+const slides = [
+  {
+    id: "item1",
+    badge: "Live Interactive Classes",
+    title: "Learn In-Demand Skills from Industry Experts",
+    description:
+      "Join live cohorts, ask questions in real time, and build real-world projects to accelerate your tech career.",
+    ctaText: "Explore Courses",
+    ctaLink: "/courses",
+    image:
+      "https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=1600&q=80",
+    alt: "Students collaborating with laptops in a modern learning space",
+  },
+  {
+    id: "item2",
+    badge: "Hands-On Coding",
+    title: "Build Real-World Projects & Strong Portfolios",
+    description:
+      "Go beyond theory with guided assignments, code reviews, and production-ready applications employers love.",
+    ctaText: "Start Building",
+    ctaLink: "/courses",
+    image:
+      "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=1600&q=80",
+    alt: "Developer coding on a laptop during an online course",
+  },
+  {
+    id: "item3",
+    badge: "1-on-1 Mentorship",
+    title: "Get Stuck? Our Mentors Are Here to Help",
+    description:
+      "Access dedicated daily support classes, expert Q&A sessions, and personalized feedback whenever you need it.",
+    ctaText: "Join Community",
+    ctaLink: "/register",
+    image:
+      "https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=1600&q=80",
+    alt: "Mentorship and interactive online workshop session",
+  },
+  {
+    id: "item4",
+    badge: "Career Support",
+    title: "From Classroom to Your Dream Tech Job",
+    description:
+      "Get ATS-friendly CV reviews, mock interviews, and direct referrals from our dedicated job placement team.",
+    ctaText: "Get Started",
+    ctaLink: "/register",
+    image:
+      "https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=1600&q=80",
+    alt: "Successful learners celebrating their career growth",
+  },
+];
 
-    return (
-        <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#78A083]/20 via-[#50727B]/15 to-[#344955]/25 border border-base-300 p-6 sm:p-12 mb-10 shadow-xl">
-            {/* Background glowing blurred radial orbs */}
-            <div className="absolute top-0 right-0 w-96 h-96 bg-primary/20 rounded-full blur-3xl pointer-events-none -mr-20 -mt-20"></div>
-            <div className="absolute bottom-0 left-0 w-96 h-96 bg-secondary/20 rounded-full blur-3xl pointer-events-none -ml-20 -mb-20"></div>
+const HeroSection = () => {
+  return (
+    <div className="mb-8">
+      <div className="carousel w-full rounded-2xl overflow-hidden shadow-xl">
+        {slides.map((slide) => (
+          <div
+            key={slide.id}
+            id={slide.id}
+            className="carousel-item relative w-full h-[380px] sm:h-[460px] md:h-[520px]"
+          >
+            {/* Background Image */}
+            <img
+              alt={slide.alt}
+              src={slide.image}
+              className="w-full h-full object-cover"
+            />
 
-            <div className="relative z-10 max-w-4xl mx-auto text-center space-y-6">
-                {/* Tagline Badge */}
-                <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-base-100/80 backdrop-blur border border-primary/30 text-primary text-xs sm:text-sm font-bold shadow-sm">
-                    <Sparkles className="w-4 h-4 text-primary animate-pulse" />
-                    <span>Next-Gen Digital E-Learning Platform</span>
-                </div>
+            {/* Left-to-Right Dark Gradient Overlay for Text Readability */}
+            <div className="absolute inset-0 bg-gradient-to-r from-black/85 via-black/55 to-black/15" />
 
-                {/* Main Heading */}
-                <h1 className="text-3xl sm:text-5xl md:text-6xl font-black tracking-tight leading-tight">
-                    Master In-Demand Skills with{" "}
-                    <span className="gradient-text">CourseMaster</span>
+            {/* Left Side Content */}
+            <div className="absolute inset-0 flex items-center">
+              <div className="max-w-xl px-6 sm:px-12 text-white space-y-4">
+                <span className="inline-block px-3 py-1 rounded-full text-xs font-semibold bg-primary/90 text-primary-content">
+                  {slide.badge}
+                </span>
+
+                <h1 className="text-2xl sm:text-4xl md:text-5xl font-extrabold leading-tight">
+                  {slide.title}
                 </h1>
 
-                {/* Description */}
-                <p className="text-base sm:text-xl text-base-content/80 max-w-2xl mx-auto font-medium leading-relaxed">
-                    Access expert-led video masterclasses, interactive quizzes, live sessions, and hands-on assignments to supercharge your tech career.
+                <p className="text-sm sm:text-base text-gray-200 leading-relaxed">
+                  {slide.description}
                 </p>
 
-                {/* Action Buttons */}
-                <div className="flex flex-col sm:flex-row gap-4 justify-center items-center pt-2">
-                    <Link
-                        to="/courses"
-                        className="btn btn-primary btn-lg px-8 shadow-xl hover:shadow-2xl font-extrabold gap-2 group w-full sm:w-auto"
-                    >
-                        <BookOpen className="w-5 h-5" /> Explore Courses
-                        <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
-                    </Link>
-                    {!isAuthenticated && (
-                        <Link
-                            to="/register"
-                            className="btn btn-outline btn-lg px-8 border-2 font-bold w-full sm:w-auto hover:bg-base-200"
-                        >
-                            Get Started Free
-                        </Link>
-                    )}
+                <div className="pt-2">
+                  <Link to={slide.ctaLink} className="btn btn-primary btn-sm sm:btn-md rounded-xl">
+                    {slide.ctaText}
+                  </Link>
                 </div>
-
-                {/* Key Highlights / Features */}
-                <div className="pt-8 grid grid-cols-1 sm:grid-cols-3 gap-4 border-t border-base-300/80 text-left">
-                    <div className="flex items-center gap-3 p-3 rounded-2xl bg-base-100/60 backdrop-blur border border-base-300/50">
-                        <div className="p-2.5 rounded-xl bg-primary/10 text-primary">
-                            <BookOpen className="w-5 h-5" />
-                        </div>
-                        <div>
-                            <p className="font-bold text-sm text-base-content">Industry-Driven</p>
-                            <p className="text-xs text-base-content/60">Updated 2026 Syllabus</p>
-                        </div>
-                    </div>
-
-                    <div className="flex items-center gap-3 p-3 rounded-2xl bg-base-100/60 backdrop-blur border border-base-300/50">
-                        <div className="p-2.5 rounded-xl bg-secondary/10 text-secondary">
-                            <Users className="w-5 h-5" />
-                        </div>
-                        <div>
-                            <p className="font-bold text-sm text-base-content">Active Community</p>
-                            <p className="text-xs text-base-content/60">Live Mentorship & Q&A</p>
-                        </div>
-                    </div>
-
-                    <div className="flex items-center gap-3 p-3 rounded-2xl bg-base-100/60 backdrop-blur border border-base-300/50">
-                        <div className="p-2.5 rounded-xl bg-accent/10 text-accent">
-                            <Award className="w-5 h-5" />
-                        </div>
-                        <div>
-                            <p className="font-bold text-sm text-base-content">Certified Learning</p>
-                            <p className="text-xs text-base-content/60">Quizzes & Assignments</p>
-                        </div>
-                    </div>
-                </div>
+              </div>
             </div>
-        </div>
-    );
-}
+          </div>
+        ))}
+      </div>
 
+      {/* Pagination Buttons */}
+      <div className="flex w-full justify-center gap-2 py-3">
+        {slides.map((slide, index) => (
+          <a key={slide.id} href={`#${slide.id}`} className="btn btn-xs rounded-lg">
+            {index + 1}
+          </a>
+        ))}
+      </div>
+    </div>
+  );
+};
+
+export default HeroSection;
