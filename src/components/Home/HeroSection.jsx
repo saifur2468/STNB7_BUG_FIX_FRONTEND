@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 
 const slides = [
@@ -53,57 +53,123 @@ const slides = [
 ];
 
 const HeroSection = () => {
+  const carouselRef = useRef(null);
+  const [activeIndex, setActiveIndex] = useState(0);
+  const [isPaused, setIsPaused] = useState(false);
+
+  const goToSlide = (index) => {
+    const normalized = (index + slides.length) % slides.length;
+    setActiveIndex(normalized);
+
+    const container = carouselRef.current;
+    if (container) {
+      container.scrollTo({
+        left: normalized * container.clientWidth,
+        behavior: "smooth",
+      });
+    }
+  };
+
+  useEffect(() => {
+    if (isPaused) return;
+    const timer = setInterval(() => {
+      setActiveIndex((prev) => {
+        const next = (prev + 1) % slides.length;
+        const container = carouselRef.current;
+        if (container) {
+          container.scrollTo({
+            left: next * container.clientWidth,
+            behavior: "smooth",
+          });
+        }
+        return next;
+      });
+    }, 3000);
+
+    return () => clearInterval(timer);
+  }, [isPaused]);
+
   return (
-    <div className="mb-8">
-      <div className="carousel w-full rounded-2xl overflow-hidden shadow-xl">
-        {slides.map((slide) => (
-          <div
-            key={slide.id}
-            id={slide.id}
-            className="carousel-item relative w-full h-[380px] sm:h-[460px] md:h-[520px]"
-          >
-            {/* Background Image */}
-            <img
-              alt={slide.alt}
-              src={slide.image}
-              className="w-full h-full object-cover"
-            />
+    <div
+      className="mb-8"
+      onMouseEnter={() => setIsPaused(true)}
+      onMouseLeave={() => setIsPaused(false)}
+    >
+      <div
+        ref={carouselRef}
+        className="carousel w-full rounded-xl overflow-x-auto scroll-smooth snap-x snap-mandatory shadow-xl"
+      >
+        {slides.map((slide, index) => {
+          const isActive = index === activeIndex;
+          return (
+            <div
+              key={slide.id}
+              id={slide.id}
+              className="carousel-item relative w-full shrink-0 snap-start h-[380px] sm:h-[460px] md:h-[520px] overflow-hidden"
+            >
+              {/* Background Image with Ken Burns Zoom */}
+              <img
+                alt={slide.alt}
+                src={slide.image}
+                className={`w-full h-full object-cover transition-transform duration-[3200ms] ease-out ${
+                  isActive ? "scale-105" : "scale-100"
+                }`}
+              />
 
-            {/* Left-to-Right Dark Gradient Overlay for Text Readability */}
-            <div className="absolute inset-0 bg-gradient-to-r from-black/85 via-black/55 to-black/15" />
+              {/* Left-to-Right Dark Gradient Overlay */}
+              <div className="absolute inset-0 bg-gradient-to-r from-black/85 via-black/55 to-black/15" />
 
-            {/* Left Side Content */}
-            <div className="absolute inset-0 flex items-center">
-              <div className="max-w-xl px-6 sm:px-12 text-white space-y-4">
-                <span className="inline-block px-3 py-1 rounded-full text-xs font-semibold bg-primary/90 text-primary-content">
-                  {slide.badge}
-                </span>
+              {/* Left Side Animated Content */}
+              <div className="absolute inset-0 flex items-center">
+                <div
+                  className={`max-w-xl px-6 sm:px-12 text-white space-y-4 transition-all duration-700 ease-out ${
+                    isActive
+                      ? "opacity-100 translate-y-0"
+                      : "opacity-0 translate-y-4"
+                  }`}
+                >
+                  <span className="inline-block px-3 py-1 rounded-full text-xs font-semibold bg-primary/90 text-primary-content shadow-sm">
+                    {slide.badge}
+                  </span>
 
-                <h1 className="text-2xl sm:text-4xl md:text-5xl font-extrabold leading-tight">
-                  {slide.title}
-                </h1>
+                  <h1 className="text-2xl sm:text-4xl md:text-5xl font-extrabold leading-tight">
+                    {slide.title}
+                  </h1>
 
-                <p className="text-sm sm:text-base text-gray-200 leading-relaxed">
-                  {slide.description}
-                </p>
+                  <p className="text-sm sm:text-base text-gray-200 leading-relaxed">
+                    {slide.description}
+                  </p>
 
-                <div className="pt-2">
-                  <Link to={slide.ctaLink} className="btn btn-primary btn-sm sm:btn-md rounded-xl">
-                    {slide.ctaText}
-                  </Link>
+                  <div className="pt-2">
+                    <Link
+                      to={slide.ctaLink}
+                      className="btn btn-primary btn-sm sm:btn-md rounded-xl shadow-lg hover:scale-[1.02] transition-transform"
+                    >
+                      {slide.ctaText}
+                    </Link>
+                  </div>
                 </div>
               </div>
             </div>
-          </div>
-        ))}
+          );
+        })}
       </div>
 
       {/* Pagination Buttons */}
-      <div className="flex w-full justify-center gap-2 py-3">
+      <div className="flex w-full justify-center items-center gap-2 py-3">
         {slides.map((slide, index) => (
-          <a key={slide.id} href={`#${slide.id}`} className="btn btn-xs rounded-lg">
+          <button
+            key={slide.id}
+            type="button"
+            onClick={() => goToSlide(index)}
+            className={`btn btn-xs rounded-xl transition-all ${
+              index === activeIndex
+                ? "btn-primary px-4 font-bold"
+                : "btn-ghost border border-base-300"
+            }`}
+          >
             {index + 1}
-          </a>
+          </button>
         ))}
       </div>
     </div>
