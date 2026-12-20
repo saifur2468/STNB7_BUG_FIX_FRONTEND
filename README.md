@@ -1,5 +1,6 @@
 # CourseMaster - Frontend
 Live Link: https://stnb-7-bug-fix-frontend.vercel.app/
+Backend Repo : https://github.com/saifur2468/STNB7_BUG_FIX_BACKEND
 
 
 A modern E-learning platform frontend built with React, Redux Toolkit, and Tailwind CSS.
